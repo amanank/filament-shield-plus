@@ -9,8 +9,8 @@ use Amanank\FilamentShield\Support\Utils;
 use Amanank\FilamentShield\Traits\HasShieldFormComponents;
 use Filament\Facades\Filament;
 use Filament\Forms;
-use Filament\Forms\Form;
-use Filament\Pages\SubNavigationPosition;
+use Filament\Schemas\Schema as Form;
+use Filament\Pages\Enums\SubNavigationPosition;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -180,7 +180,7 @@ class RoleResource extends Resource implements HasShieldPermissions {
         return Utils::getSubNavigationPosition() ?? static::$subNavigationPosition;
     }
 
-    public static function getSlug(): string {
+    public static function getSlug(?\Filament\Panel $panel = null): string {
         return Utils::getResourceSlug();
     }
 

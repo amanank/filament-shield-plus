@@ -5,7 +5,7 @@ namespace Amanank\FilamentShield\Support;
 use Amanank\FilamentShield\Contracts\HasShieldPermissions;
 use Amanank\FilamentShield\FilamentShield;
 use Filament\Facades\Filament;
-use Filament\Pages\SubNavigationPosition;
+use Filament\Pages\Enums\SubNavigationPosition;
 use Filament\Panel;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Str;
