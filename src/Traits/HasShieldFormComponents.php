@@ -45,7 +45,7 @@ trait HasShieldFormComponents {
                 if (config('filament-shield.relation_managers.enabled')) {
                     $relationManagerPermissions = static::getRelationManagerPermissionsForResource($entity);
                     if (! empty($relationManagerPermissions)) {
-                        $schema[] = Forms\Components\Section::make('Relation Managers')
+                        $schema[] = \Filament\Schemas\Components\Section::make('Relation Managers')
                             ->compact()
                             ->schema([
                                 Forms\Components\CheckboxList::make($entity['resource'] . '_relation_managers')
@@ -70,7 +70,7 @@ trait HasShieldFormComponents {
                     }
                 }
 
-                return Forms\Components\Section::make($sectionLabel)
+                return \Filament\Schemas\Components\Section::make($sectionLabel)
                     ->description(fn() => new HtmlString('<span style="word-break: break-word;">' . Utils::showModelPath($entity['fqcn']) . '</span>'))
                     ->compact()
                     ->schema($schema)

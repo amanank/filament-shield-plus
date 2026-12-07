@@ -2,6 +2,8 @@
 
 namespace Amanank\FilamentShield\Resources;
 
+use Filament\Actions;
+
 use Amanank\FilamentShield\Contracts\HasShieldPermissions;
 use Amanank\FilamentShield\Forms\ShieldSelectAllToggle;
 use Amanank\FilamentShield\Resources\RoleResource\Pages;
@@ -40,7 +42,7 @@ class RoleResource extends Resource implements HasShieldPermissions {
             ->schema([
                 Forms\Components\Grid::make()
                     ->schema([
-                        Forms\Components\Section::make()
+                        \Filament\Schemas\Components\Section::make()
                             ->schema([
                                 Forms\Components\TextInput::make('name')
                                     ->label(__('filament-shield::filament-shield.field.name'))
@@ -115,11 +117,11 @@ class RoleResource extends Resource implements HasShieldPermissions {
                 //
             ])
             ->actions([
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
+                Actions\EditAction::make(),
+                Actions\DeleteAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\DeleteBulkAction::make(),
+                Actions\DeleteBulkAction::make(),
             ]);
     }
 
